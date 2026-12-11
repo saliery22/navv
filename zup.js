@@ -2465,7 +2465,8 @@ map.on('zoomstart', function() {
   map.getPane('Tracks').style.display = 'none';
 });
 
-// Возвращаем иконки только после того, как зум полностью завершился
+
+
 map.on('zoomend', function() {
    map.getPane('Fields').style.display = 'block';
    map.getPane('Tracks').style.display = 'block';
@@ -2483,9 +2484,11 @@ map.on('zoomend', function() {
     requestAnimationFrame(() => {
         scrollToPercent();
     });
+
 });
   // add an OpenStreetMap tile layer
 map.attributionControl.addAttribution('Пальгуй Сергій');
+
 
 var basemaps = {
   'Google Streets': L.tileLayer('https://{s}.google.com/vt?lyrs=m&x={x}&y={y}&z={z}', {
@@ -2506,7 +2509,10 @@ var basemaps = {
       maxZoom: 18,
       attribution: 'Map data: &copy; <a href="http://www.govdata.de/dl-de/by-2-0">dl-de/by-2-0</a>'
   }),
+
   };
+
+
 
 
 layerControl=L.control.layers(basemaps).addTo(map);
@@ -5093,7 +5099,7 @@ meChart = new Chart(ctx, {
     },
        onHover: function (e, item) {
         if (item.length) {
-              let t = item[0].element.$context.parsed.x
+              let t = item[0].element.parsed.x
               Global_time = t;
               scrollToPercent();
         }
@@ -10425,7 +10431,7 @@ tb.forEach((row, idx) => {
     lastVal = row[0];
 if (zapravki_F>=1){
   if (zapravki_F==2){
-  $("#unit_table").append("<tr class='zapravka_trak' id='"+row[5]+"," + row[2]+","+row[3]+ "'><td>"+displayIdx+"</td><td>"+row[0]+"</td><td></td><td>"+row[2]+"</td><td>"+row[8]+"</td><td>"+row[4]+"</td><td>"+row[5]+"</td><td>"+row[6].replace(/\./g, ",")+"</td><td  contenteditable='true'>"+row[9] || ''+"</td></tr>");
+  $("#unit_table").append("<tr class='zapravka_trak' id='"+row[5]+"," + row[2]+","+row[3]+ "'><td>"+row[2].split(' ')[0]+"</td><td>"+row[0]+"</td><td></td><td>"+row[2]+"</td><td>"+row[8]+"</td><td>"+row[4]+"</td><td>"+row[5]+"</td><td>"+row[6].replace(/\./g, ",")+"</td><td  contenteditable='true'>"+row[9] || ''+"</td></tr>");
   }else{
   $("#unit_table").append("<tr class='zapravka_trak' id='"+row[5]+"," + row[2]+","+row[3]+ "'><td>"+displayIdx+"</td><td>"+row[0]+"</td><td>"+row[2]+"</td><td>"+row[8]+"</td><td>"+row[4]+"</td><td>"+row[5]+"</td><td>"+row[6].replace(/\./g, ",")+"</td><td  contenteditable='true'>"+row[9] || ''+"</td></tr>");
   }
