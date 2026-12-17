@@ -1539,6 +1539,22 @@ treeselect5 = new Treeselect({
   //isSingleSelect:true
 });
 
+treeselect_marshrut_avto = new Treeselect({
+  parentHtmlContainer: document.querySelector('.container_marshrut_avto'),
+  value: [-1],
+  options: [{ "value": -1, "name": 'ВСІ АВТО', children: serch_list_avto }],
+  staticList: true,
+  //alwaysOpen: true,
+  saveScrollPosition:true,
+  openLevel: 1,
+  showTags: true,
+  tagsCountText: "вибрано",
+  placeholder: "ВИБІР АВТО",
+  //appendToBody: true,
+
+  //isSingleSelect:true
+});
+
  treeselect_geomodul = new Treeselect({
   parentHtmlContainer: document.querySelector('.container_geomodul'),
   value: ['John Deere'],
@@ -7573,6 +7589,12 @@ async function marshrut_avto(){
 
     let routeString = "";
 
+    let str =[];
+    for (let i = 0; i<treeselect_marshrut_avto.value.length; i++){
+        let name = treeselect_marshrut_avto.value[i].split('|||')[1];
+       str.push(name);
+               }
+ 
 
      for(let i = 0; i<Global_DATA.length; i++){ 
       points = 0;
@@ -7589,8 +7611,8 @@ async function marshrut_avto(){
 
      let nametr = Global_DATA[i][0][1];
      let id = Global_DATA[i][0][0];
-     let str =$('#unit_marsh').val().split(',');
-     
+  
+    
       for(let v = 0; v<str.length; v++){ 
         if(nametr.indexOf(str[v])<0)continue;
       let markerr= markerByUnit[id];
