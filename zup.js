@@ -7748,7 +7748,7 @@ async function marshrut_avto(){
             if(ii<31)continue;
             if(ii>Global_DATA[i].length-11)continue;
             //if(stoyanka==0)continue;
-            if(parseInt(Global_DATA[i][ii+v][3])>20)continue;
+            if (!Global_DATA[i]?.[ii + v]?.[3] || parseInt(Global_DATA[i][ii + v][3]) > 20) continue;
         
             let y0 = 0;
             let x0 = 0;
